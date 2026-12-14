@@ -1,0 +1,340 @@
+:root {
+  color-scheme: light;
+  --bg: #f2ecdd;
+  --ink: #1d3a32;
+  --gold: #9a7426;
+  --gold-light: #e3c887;
+  --card: rgba(255, 252, 243, 0.94);
+  --lux-bg: #10241e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c221d;
+    --ink: #f1e9d4;
+    --gold: #d4b26a;
+    --gold-light: #f3dfb2;
+    --card: rgba(12, 34, 29, 0.92);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  font: 1.15rem/1.6 "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  background: var(--bg);
+  text-align: center;
+  overflow-x: hidden;
+}
+body.locked { overflow: hidden; }
+
+/* Latar Belakang Slow Motion */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url(foto3.jpg) center/cover;
+  animation: zoom 38s ease-in-out infinite alternate;
+}
+.sky + i {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  opacity: 0.58;
+}
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.16) translate(-2%, -2%); }
+}
+
+/* Kelopak Emas Jatuh Perlahan */
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+#petals i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 13px;
+  border-radius: 80% 0;
+  background: var(--gold);
+  opacity: 0.55;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translate(60px, 110vh) rotate(540deg); }
+}
+
+/* Layout Utama & Animasi Slide Slow */
+main {
+  max-width: 620px;
+  margin: auto;
+  padding: 28px 16px 100px;
+}
+
+section {
+  margin-bottom: 30px;
+  padding: 42px 24px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -7px;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+section.arch {
+  padding-top: 68px;
+  border-radius: 999px 999px 12px 12px / 200px 200px 12px 12px;
+}
+
+/* Kelas Animasi Slow Saat Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tipografi & Tombol */
+h1, .name {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1.2;
+}
+h1 { font-size: clamp(3.2rem, 14vw, 5rem); }
+.name { font-size: 3rem; }
+h2 {
+  font-family: "Cinzel", serif;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 28px;
+  font: 600 1.05rem "Cormorant Garamond", serif;
+  letter-spacing: 0.5px;
+  color: #fffdf7;
+  background: linear-gradient(135deg, #87631d, #b8913b);
+  border: 1px solid var(--gold-light);
+  border-radius: 40px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(154, 116, 38, 0.35);
+}
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Form & Elemen Konten */
+input, select, textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+}
+
+.count { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.count div {
+  width: 68px;
+  padding: 12px 0 8px;
+  border: 1px solid var(--gold);
+  border-radius: 40px 40px 6px 6px;
+}
+.count b { display: block; font-size: 1.7rem; color: var(--gold); }
+
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.album img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: 99px 99px 6px 6px;
+  cursor: zoom-in;
+  transition: transform 0.8s ease;
+}
+.album img:hover { transform: scale(1.03); }
+
+dialog { margin: auto; border: 0; background: none; max-width: 94vw; }
+dialog img { display: block; max-width: 100%; max-height: 88vh; border: 2px solid var(--gold); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.88); }
+
+.qr { display: block; width: 180px; height: 180px; margin: 16px auto; padding: 8px; border: 2px dashed var(--gold); }
+#list { max-height: 320px; overflow-y: auto; text-align: left; list-style: none; }
+#list li { padding: 12px 0; border-top: 1px solid var(--gold); overflow-wrap: anywhere; }
+
+/* ==========================================
+   COVER UNDANGAN CLASSIC LUXURY MEWAH
+   ========================================== */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, #1b3d33 0%, #091814 100%);
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-backdrop {
+  position: absolute;
+  inset: 0;
+  background: url(foto3.jpg) center/cover;
+  opacity: 0.14;
+  mix-blend-mode: luminosity;
+  animation: zoom 35s ease-in-out infinite alternate;
+}
+
+.luxury-card {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 410px);
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(16, 36, 30, 0.96), rgba(9, 22, 18, 0.98));
+  border: 1px solid #c5a059;
+  border-radius: 210px 210px 14px 14px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(197, 160, 89, 0.15);
+  animation: coverFloat 1.8s ease-out;
+}
+
+.luxury-inner {
+  padding: 46px 24px 36px;
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  border-radius: 200px 200px 8px 8px;
+  color: #f3ead3;
+}
+
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  font-family: "Cinzel", serif;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: #e6c885;
+  border: 1px solid #c5a059;
+  outline: 1px solid rgba(197, 160, 89, 0.4);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.monogram span { font-family: "Pinyon Script", cursive; font-size: 1.6rem; margin: 0 2px; }
+
+.subtitle {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: #cbb074;
+  margin-bottom: 6px;
+}
+
+.luxury-inner h1 {
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 4px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px auto;
+  width: 70%;
+  color: #d4b26a;
+  font-size: 0.85rem;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c5a059, transparent);
+}
+
+.date-cover {
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  color: #e3c887;
+  margin-bottom: 22px;
+}
+
+.guest-box {
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+}
+.guest-label { font-size: 0.95rem; font-style: italic; color: #cfc4a8; }
+.guest-name { font-family: "Cinzel", serif; font-size: 1.15rem; color: #f6e7c1; margin-top: 4px; }
+
+.btn-luxury {
+  margin-top: 20px;
+  padding: 12px 34px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #10241e;
+  background: linear-gradient(135deg, #d4af37 0%, #f5e0a3 50%, #c59b27 100%);
+  border: none;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+/* Transisi Pembukaan Cover (Fade & Zoom Lambat) */
+#cover.open {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+@keyframes coverFloat {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#music {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky, #petals i, .luxury-backdrop, .luxury-card { animation: none; }
+  #petals { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  #cover { transition-duration: 0.01s; }
+}
