@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Undangan Pernikahan Aulia &amp; Rizky</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div class="sky"></div><i></i>
+  <div id="petals"></div>
+
+  <!-- Cover Classic Luxury -->
+  <div id="cover">
+    <div class="luxury-backdrop"></div>
+    <div class="luxury-card">
+      <div class="luxury-inner">
+        <div class="monogram">A <span>&amp;</span> R</div>
+        <p class="subtitle">THE WEDDING OF</p>
+        <h1>Aulia &amp; Rizky</h1>
+        <div class="divider"><span>&#10022;</span></div>
+        <p class="date-cover">14 . 02 . 2027</p>
+        <div class="guest-box">
+          <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p class="guest-name" id="guest">Tamu Undangan</p>
+        </div>
+        <button class="btn btn-luxury" id="open">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten Utama -->
+  <main>
+    <section class="arch reveal">
+      <p>Dengan memohon rahmat Allah SWT, kami mengundang Anda pada pernikahan</p>
+      <h1>Aulia &amp; Rizky</h1>
+      <p>Minggu, 14 Februari 2027</p>
+      <div class="count" id="count"></div>
+    </section>
+
+    <section class="reveal">
+      <p class="name">Aulia Rahmawati</p>
+      <p>Putri dari Bapak Ahmad &amp; Ibu Siti</p>
+      <a class="btn" href="https://instagram.com/username_wanita" target="_blank" rel="noopener">Instagram @username_wanita</a>
+      <p class="name">&amp;</p>
+      <p class="name">Rizky Pratama</p>
+      <p>Putra dari Bapak Budi &amp; Ibu Dewi</p>
+      <a class="btn" href="https://instagram.com/username_pria" target="_blank" rel="noopener">Instagram @username_pria</a>
+    </section>
+
+    <section class="arch reveal">
+      <h2>Akad Nikah</h2><p>08.00 – 10.00 WIB</p>
+      <h2>Resepsi</h2><p>11.00 – 14.00 WIB</p>
+      <p>Gedung Serbaguna Melati<br>Jl. Margonda Raya No. 1, Depok</p>
+      <a class="btn" href="https://maps.google.com/?q=Jl.+Margonda+Raya+Depok" target="_blank" rel="noopener">Lihat Lokasi</a>
+    </section>
+
+    <section class="reveal">
+      <h2>Album Mempelai</h2>
+      <div class="album">
+        <img src="foto3.jpg" alt="Mempelai berlari saat senja" loading="lazy">
+        <img src="foto4.jpg" alt="Siluet mempelai menari" loading="lazy">
+        <img src="foto2.jpg" alt="Tangan kedua mempelai" loading="lazy">
+        <img src="foto1.jpg" alt="Cincin pernikahan di atas bunga" loading="lazy">
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2>Konfirmasi Kehadiran</h2>
+      <form id="rsvp">
+        <input name="nama" aria-label="Nama" placeholder="Nama" required maxlength="60">
+        <select name="hadir" aria-label="Konfirmasi kehadiran" required>
+          <option value="">Konfirmasi Kehadiran</option>
+          <option>Hadir</option>
+          <option>Tidak Hadir</option>
+        </select>
+        <select name="jumlah" aria-label="Jumlah tamu" required>
+          <option value="">Jumlah Tamu</option>
+          <option>0</option>
+          <option>1</option>
+          <option>2</option>
+        </select>
+        <textarea name="pesan" aria-label="Pesan" rows="3" placeholder="Pesan (opsional)" maxlength="500"></textarea>
+        <button class="btn" id="send">Kirim RSVP</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="reveal">
+      <h2>Ucapan Tamu</h2>
+      <p id="total"></p>
+      <ul id="list"></ul>
+    </section>
+
+    <section class="reveal">
+      <h2>Kado Pernikahan</h2>
+      <p>Ingin memberikan kado? Berikut kode QR untuk transfer</p>
+      <img class="qr" src="qr-kamu.png" alt="Kode QR transfer">
+      <p>Bank BCA 1234567890<br>a.n. Aulia Rahmawati</p>
+    </section>
+  </main>
+
+  <dialog id="zoom"><img alt="Foto diperbesar"></dialog>
+  <audio id="audio" src="lagu.mp3" loop preload="auto"></audio>
+  <button class="btn" id="music" hidden>Putar Musik</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
